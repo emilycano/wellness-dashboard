@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emily Wellness Dashboard</title>
+  <style>
+    :root {
+      --bg: #f7f4ef;
+      --panel: #fffdf9;
+      --panel-2: #f2ece4;
+      --text: #2c241f;
+      --muted: #6e6258;
+      --accent: #8f6f5b;
+      --accent-2: #c8ab92;
+      --line: #dfd3c7;
+      --success: #4f7b63;
+      --warning: #a56a38;
+      --shadow: 0 10px 25px rgba(68, 48, 32, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #fbf8f4 0%, #f4efe8 100%);
+      color: var(--text);
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 28px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #fffaf4 0%, #efe4d7 100%);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 2.2rem;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.98rem;
+    }
+
+    .pill-row, .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill, .tag {
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.7);
+    }
+
+    .pill strong { color: var(--accent); }
+    .tag { background: var(--panel-2); }
+
+    .quick-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      align-content: start;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .stat-card .label {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .stat-card .value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 24px;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 20px;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .nav-card, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .nav-card {
+      padding: 16px;
+    }
+
+    .nav-card h3 {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-card a {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+    }
+
+    .nav-card a:hover {
+      background: var(--panel-2);
+    }
+
+    .content {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      padding: 22px;
+    }
+
+    .card h2 {
+      margin: 0 0 14px;
+      font-size: 1.35rem;
+      letter-spacing: -0.02em;
+    }
+
+    .card h3 {
+      margin: 20px 0 8px;
+      font-size: 1rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      line-height: 1.65;
+      margin: 0 0 10px;
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 14px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .mini {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .mini h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+    }
+
+    .mini p, .mini li {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    ul.clean {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    ul.clean li { margin-bottom: 6px; }
+
+    .callout {
+      border-left: 4px solid var(--accent);
+      background: #fbf6f1;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 12px;
+    }
+
+    .callout strong { display: block; margin-bottom: 6px; }
+
+    .calendar {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .weekday {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding-bottom: 6px;
+    }
+
+    .day {
+      min-height: 122px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .day .num {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--accent);
+    }
+
+    .phase {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      width: fit-content;
+      letter-spacing: 0.03em;
+    }
+
+    .menstrual { background: #f6d7dd; color: #7a3042; }
+    .follicular { background: #e2f1e3; color: #336148; }
+    .ovulatory { background: #fce4bf; color: #8b5a10; }
+    .luteal { background: #e5def6; color: #5d4298; }
+
+    .task {
+      font-size: 0.8rem;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--panel);
+    }
+
+    th, td {
+      padding: 14px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: #f7f1eb;
+      color: var(--text);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      background: var(--panel-2);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+
+    .box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--accent-2);
+      border-radius: 6px;
+      flex: 0 0 18px;
+      margin-top: 2px;
+      background: white;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.55;
+    }
+
+    .week-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .week-day {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      min-height: 260px;
+    }
+
+    .week-day h4 {
+      margin: 0 0 8px;
+      font-size: 0.95rem;
+    }
+
+    .week-day p {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      margin: 0 0 8px;
+    }
+
+    .week-day ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+
+    .week-day li {
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.45;
+      margin-bottom: 5px;
+    }
+
+    .water-grid {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .water-box {
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid #b9d7ea;
+      background: #eef8ff;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      margin: 0;
+      flex: 0 0 18px;
+    }
+
+    .check {
+      display: flex;
+      gap: 10px;
+      align-items: start;
+      background: var(--panel-2);
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+
+    .check input { margin-top: 2px; }
+
+    .water-check {
+      height: 38px;
+      border-radius: 10px;
+      border: 2px solid #b9d7ea;
+      background: #eef8ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tracker-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .tracker-card {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+    }
+
+    .tracker-card h4 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+    }
+
+    .habit-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .habit-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .notes-box, .text-box, .number-box, .dropdown {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--panel);
+      color: var(--text);
+      font: inherit;
+      padding: 10px 12px;
+    }
+
+    .notes-box {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .text-box, .number-box, .dropdown {
+      min-height: 42px;
+    }
+
+    .stack-8 > * + * {
+      margin-top: 8px;
+    }
+
+    .save-banner {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 1100px) {
+      .hero, .layout, .grid-4, .grid-3, .grid-2, .week-grid, .tracker-grid {
+        grid-template-columns: 1fr;
+      }
+      .sidebar { position: static; }
+      .calendar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .water-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 16px; }
+      .hero h1 { font-size: 1.8rem; }
+      .calendar { grid-template-columns: 1fr; }
+      .day { min-height: 100px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <h1>Emily’s Wellness Dashboard</h1>
+        <p>
+          A structured dashboard built around your goals: muscle gain, glute and leg development, smaller-looking waist through lat and shoulder growth,
+          better cardio, stronger recovery, healthier sleep, lower anxiety, improved mobility, cycle-aware training and nutrition, and scalp / hair support with seborrheic dermatitis in mind.
+        </p>
+        <div class="pill-row">
+          <div class="pill"><strong>Primary Focus:</strong> Build muscle + recover harder</div>
+          <div class="pill"><strong>Training:</strong> 5 lifts / week</div>
+          <div class="pill"><strong>Body Stats:</strong> 23 • 5'3" • 118–119 lb</div>
+          <div class="pill"><strong>Cycle:</strong> Regular</div>
+        </div>
+        <div class="tag-row">
+          <div class="tag">Gut-supportive</div>
+          <div class="tag">Cycle-aware</div>
+          <div class="tag">Sleep-first</div>
+          <div class="tag">Glute/quad/ham emphasis</div>
+          <div class="tag">Low-gimmick wellness</div>
+        </div>
+      </div>
+      <div class="quick-stats">
+        <div class="stat-card">
+          <div class="label">Protein Target</div>
+          <div class="value">96–118 g/day</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Creatine</div>
+          <div class="value">5 g daily</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Sleep Opportunity</div>
+          <div class="value">8.5 hrs in bed</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Cardio Goal</div>
+          <div class="value">2–3 Zone 2 sessions</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="nav-card">
+          <h3>Sections</h3>
+          <a href="#priorities">1. Priorities</a>
+          <a href="#nutrition">2. Nutrition</a>
+          <a href="#supplements">3. Supplements</a>
+          <a href="#sleep">4. Sleep</a>
+          <a href="#training">5. Training Plan</a>
+          <a href="#week1">6. Detailed Week 1 Plan</a>
+          <a href="#calendar">7. 31-Day Cycle Calendar</a>
+          <a href="#recovery">8. Recovery Tools</a>
+          <a href="#beauty">9. Hair / Skin / Scalp</a>
+          <a href="#mindfulness">10. Mindfulness & Mobility</a>
+          <a href="#daily">11. Daily Checklist</a>
+        </div>
+
+        <div class="nav-card">
+          <h3>Core Rules</h3>
+          <p style="margin:0;color:var(--muted);font-size:0.92rem;line-height:1.6;">
+            Eat enough. Lift hard. Sleep longer. Use your cycle as feedback, not as an excuse to stop progressing. Recovery tools support the plan — they do not replace it.
+          </p>
+        </div>
+      </aside>
+
+      <main class="content">
+        <section class="card" id="priorities">
+          <h2>1. Priorities in Order</h2>
+          <div class="grid-4">
+            <div class="mini">
+              <h4>Build Muscle First</h4>
+              <p>Glutes, quads, hamstrings, delts, lats, biceps, and abs through progressive overload and enough food.</p>
+            </div>
+            <div class="mini">
+              <h4>Recomp, Not Crash Diet</h4>
+              <p>Use a small recomp effect instead of aggressive fat loss so you do not sabotage hormones, gut health, and muscle growth.</p>
+            </div>
+            <div class="mini">
+              <h4>Protect Recovery</h4>
+              <p>Food, sleep, and stress management matter more than stacking wellness gadgets.</p>
+            </div>
+            <div class="mini">
+              <h4>Cycle-Aware, Not Cycle-Restricted</h4>
+              <p>Make small phase adjustments when recovery or symptoms shift. Keep the split itself consistent.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Fastest sustainable route:</strong>
+            the most effective plan is not the fanciest one. It is a repeatable plan you can recover from well enough to progress weekly.
+          </div>
+        </section>
+
+        <section class="card" id="nutrition">
+          <h2>2. Nutrition Dashboard</h2>
+          <div class="grid-3">
+            <div class="mini">
+              <h4>Daily Base</h4>
+              <ul class="clean">
+                <li>Protein: 96–118 g/day</li>
+                <li>Spread across 3–5 feedings</li>
+                <li>Carbs present daily — do not accidentally go low-carb</li>
+                <li>Every meal: protein + carb/fruit + veg + fat</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Pre-Workout</h4>
+              <ul class="clean">
+                <li>60–180 min before: protein + carbs</li>
+                <li>Keep fiber moderate if stomach is sensitive</li>
+                <li>Examples: eggs + toast, yogurt + fruit, chicken + rice</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Post-Workout</h4>
+              <ul class="clean">
+                <li>Within ~2 hours: protein + carbs</li>
+                <li>Examples: whey + banana, beef + potatoes, rice bowl</li>
+                <li>Do not finish hard training and then under-eat</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Meal Rhythm</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Meal</th>
+                  <th>Target</th>
+                  <th>What It Does</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Breakfast</td>
+                  <td>25–30 g protein + carbs</td>
+                  <td>Supports muscle protein synthesis, steadier energy, and better training readiness</td>
+                </tr>
+                <tr>
+                  <td>Lunch</td>
+                  <td>25–30 g protein + starch + veg</td>
+                  <td>Keeps recovery and appetite stable during the day</td>
+                </tr>
+                <tr>
+                  <td>Snack / Post-workout</td>
+                  <td>20–30 g protein + carbs</td>
+                  <td>Supports recovery, especially after lifting or cardio</td>
+                </tr>
+                <tr>
+                  <td>Dinner</td>
+                  <td>25–35 g protein + starch + veg + fat</td>
+                  <td>Refuels you without making sleep worse</td>
+                </tr>
+                <tr>
+                  <td>Pre-bed (optional)</td>
+                  <td>Small protein snack if hungry</td>
+                  <td>Useful after evening training; do not go to bed starving</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Cycle-Based Food Focus</h3>
+          <div class="grid-4">
+            <div class="mini">
+              <h4>Menstrual</h4>
+              <p>Keep digestion easy. Focus on protein, hydration, carbs, and iron-rich foods if bleeding is moderate/heavy.</p>
+            </div>
+            <div class="mini">
+              <h4>Follicular</h4>
+              <p>Push training support: stronger carb intake around lifts, protein consistency, and enough total food to fuel progression.</p>
+            </div>
+            <div class="mini">
+              <h4>Ovulatory</h4>
+              <p>Keep diet steady. Hydrate well. No need for a dramatic “special phase diet.”</p>
+            </div>
+            <div class="mini">
+              <h4>Luteal</h4>
+              <p>Increase support if hunger rises: a bit more carbs, protein, hydration, and electrolytes. Do not white-knuckle this phase.</p>
+            </div>
+          </div>
+
+          <div class="callout">
+            <strong>Gut-supportive rule:</strong>
+            stay with your Phase 2/3 style of eating — whole foods, protein, moderate starches, fruit, vegetables, and fermented foods in tolerable amounts.
+          </div>
+        </section>
+
+        <section class="card" id="supplements">
+          <h2>3. Supplements & Timing</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Supplement</th>
+                  <th>Dose</th>
+                  <th>When</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Creatine Monohydrate</td>
+                  <td>5 g daily</td>
+                  <td>Any time, daily</td>
+                  <td>Take consistently. Timing matters less than daily use.</td>
+                </tr>
+                <tr>
+                  <td>Protein Powder</td>
+                  <td>As needed to hit target</td>
+                  <td>Post-workout or convenience meal</td>
+                  <td>Useful if food alone makes your target annoying.</td>
+                </tr>
+                <tr>
+                  <td>Magnesium (optional)</td>
+                  <td>Per label / tolerance</td>
+                  <td>Evening</td>
+                  <td>Can support sleep, constipation, or PMS comfort, but is not a magic fix.</td>
+                </tr>
+                <tr>
+                  <td>Iron</td>
+                  <td>Only if indicated by labs / clinician</td>
+                  <td>As directed</td>
+                  <td>Do not blindly supplement just because you feel tired.</td>
+                </tr>
+                <tr>
+                  <td>Vitamin D</td>
+                  <td>If low or at risk</td>
+                  <td>With food</td>
+                  <td>More about correcting insufficiency than a performance hack.</td>
+                </tr>
+                <tr>
+                  <td>S. boulardii / probiotics</td>
+                  <td>Follow current protocol</td>
+                  <td>Based on gut protocol</td>
+                  <td>Continue if tolerated and helpful during microbiome rebuild.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout">
+            <strong>Skip the clutter:</strong>
+            random hormone blends, detox supplements, and trendy wellness pills are lower-value than food, creatine, sleep, and consistent lifting.
+          </div>
+        </section>
+
+        <section class="card" id="sleep">
+          <h2>4. Sleep & Circadian Rhythm</h2>
+          <div class="grid-3">
+            <div class="mini">
+              <h4>Sleep Goal</h4>
+              <p>Target 8.5 hours in bed so actual sleep lands around 7.5–8+ hours consistently.</p>
+            </div>
+            <div class="mini">
+              <h4>Suggested Sleep Window</h4>
+              <p>10:30 pm–7:00 am or 10:45 pm–7:15 am. Pick one and make it repeatable.</p>
+            </div>
+            <div class="mini">
+              <h4>Best Morning Anchor</h4>
+              <p>Get outside within 60 minutes of waking for light exposure and a short walk if possible.</p>
+            </div>
+          </div>
+
+          <h3>Night Routine</h3>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" /><div>Dim lights during the last 1–2 hours before bed</div></label>
+            <label class="check"><input type="checkbox" /><div>Keep the room cool, dark, and quiet</div></label>
+            <label class="check"><input type="checkbox" /><div>Finish your biggest meal 2–4 hours before sleep</div></label>
+            <label class="check"><input type="checkbox" /><div>Use 5–10 minutes of breathing, meditation, or a body scan to lower anxiety and pre-sleep mental noise</div></label>
+            <label class="check"><input type="checkbox" /><div>If evening training leaves you hungry, have a small protein-forward snack instead of going to bed starving</div></label>
+          </div>
+        </section>
+
+        <section class="card" id="training">
+          <h2>5. Training Split</h2>
+          <div class="grid-2">
+            <div>
+              <h3>Water Checklist</h3>
+              <p style="color:var(--muted);margin:0 0 10px;">Aim for a steady intake across the day instead of chugging everything at night. Use 8 boxes as a simple baseline visual check.</p>
+              <div class="water-grid">
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+                <label class="water-check"><input type="checkbox" /></label>
+              </div>
+              <div class="footer-note">On sauna days, longer training days, or hotter days, push this higher and include electrolytes or sodium with meals.</div>
+              <div class="save-banner">These are clickable in the dashboard so you can mark hydration as you go.</div>
+            </div>
+            <div class="mini">
+              <h4>Weekly Shape</h4>
+              <ul class="clean">
+                <li>3 lower-body sessions</li>
+                <li>2 upper-body sessions</li>
+                <li>2–3 Zone 2 cardio sessions</li>
+                <li>1 optional short interval session</li>
+                <li>2 dedicated recovery / mobility days</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Physique Focus</h4>
+              <ul class="clean">
+                <li>Glute growth: upper shelf + rounded fullness</li>
+                <li>Quad and hamstring growth</li>
+                <li>Lats + shoulders for a smaller-looking waist</li>
+                <li>Abs without over-building obliques</li>
+              </ul>
+            </div>
+          </div>
+
+          <h3>Workout Templates</h3>
+          <div class="grid-3">
+            <div class="mini">
+              <h4>Lower A — Glute/Ham</h4>
+              <ul class="clean">
+                <li>Romanian deadlift</li>
+                <li>Hip thrust / glute bridge</li>
+                <li>Bulgarian split squat (glute bias)</li>
+                <li>Seated or lying leg curl</li>
+                <li>Back extension / cable pull-through</li>
+                <li>Abduction work</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Lower B — Quad/Glute</h4>
+              <ul class="clean">
+                <li>High-bar squat, hack squat, or leg press</li>
+                <li>Walking lunge or split squat</li>
+                <li>Leg extension</li>
+                <li>Hip thrust or Smith glute bridge</li>
+                <li>Calves</li>
+                <li>Anti-extension abs</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Lower C — Glute Specialization</h4>
+              <ul class="clean">
+                <li>Heavy hip thrust</li>
+                <li>RDL or good morning</li>
+                <li>Step-up or reverse lunge</li>
+                <li>Cable kickback / abduction</li>
+                <li>Hamstring curl</li>
+                <li>Glute-biased back extension</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Upper A — Back/Lats/Delts/Biceps</h4>
+              <ul class="clean">
+                <li>Pulldown or assisted pull-up</li>
+                <li>Chest-supported row</li>
+                <li>Lat-biased cable row</li>
+                <li>Lateral raise</li>
+                <li>Rear delt fly</li>
+                <li>Curl variation</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Upper B — Shoulders/Lats/Arms</h4>
+              <ul class="clean">
+                <li>Overhead press or machine shoulder press</li>
+                <li>Single-arm lat pull-in / pulldown</li>
+                <li>Row variation</li>
+                <li>Lateral raise</li>
+                <li>Incline curl</li>
+                <li>Triceps pressdown / overhead extension</li>
+              </ul>
+            </div>
+            <div class="mini">
+              <h4>Abs — Waist-Friendly</h4>
+              <ul class="clean">
+                <li>Reverse crunch / hanging knee raise</li>
+                <li>Dead bug / hollow variation</li>
+                <li>Ab wheel or body saw</li>
+                <li>Pallof press</li>
+                <li>Limit heavy side bends and high-volume oblique work</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" id="week1">
+          <h2>6. Detailed Week 1 Example</h2>
+          <p>
+            This is your first-week template with set and rep targets. Start week 1 around <strong>RPE 7–8</strong> on compound lifts, leaving roughly 2–3 reps in reserve on most working sets. Progress by adding a little weight, an extra rep, or cleaner execution week to week.
+          </p>
+          <div class="week-grid">
+            <div class="week-day">
+              <h4>Day 1 — Lower A</h4>
+              <p><strong>Goal:</strong> glute and hamstring emphasis during early menstrual phase, moderate but productive effort.</p>
+              <ul>
+                <li>Romanian deadlift — 4 sets x 6–8 reps</li>
+                <li>Barbell or Smith hip thrust — 4 sets x 8–10 reps</li>
+                <li>Bulgarian split squat (glute bias) — 3 sets x 8–10 / leg</li>
+                <li>Seated or lying leg curl — 3 sets x 10–12</li>
+                <li>45° back extension (glute bias) — 3 sets x 10–12</li>
+                <li>Hip abduction machine or cable abduction — 2–3 sets x 15–20</li>
+              </ul>
+            </div>
+            <div class="week-day">
+              <h4>Day 2 — Upper A + Zone 2</h4>
+              <p><strong>Goal:</strong> build lats, upper back, shoulders, and biceps to create more shape through the torso.</p>
+              <ul>
+                <li>Lat pulldown or assisted pull-up — 4 sets x 8–10</li>
+                <li>Chest-supported row — 4 sets x 8–10</li>
+                <li>Single-arm cable lat row / pull-in — 3 sets x 10–12 / side</li>
+                <li>Lateral raise — 4 sets x 12–15</li>
+                <li>Rear delt fly — 3 sets x 12–15</li>
+                <li>Incline dumbbell curl — 3 sets x 10–12</li>
+                <li>Zone 2 cardio — 20 minutes easy to moderate</li>
+              </ul>
+            </div>
+            <div class="week-day">
+              <h4>Day 3 — Lower B + Abs</h4>
+              <p><strong>Goal:</strong> quad and glute growth with controlled core work.</p>
+              <ul>
+                <li>Hack squat, high-bar squat, or leg press — 4 sets x 6–10</li>
+                <li>Walking lunge or split squat — 3 sets x 10–12 / leg</li>
+                <li>Leg extension — 3 sets x 12–15</li>
+                <li>Smith glute bridge or hip thrust — 3 sets x 10–12</li>
+                <li>Standing calf raise — 3 sets x 12–15</li>
+                <li>Reverse crunch — 3 sets x 10–15</li>
+                <li>Pallof press — 2–3 sets x 10–12 / side</li>
+              </ul>
+            </div>
+            <div class="week-day">
+              <h4>Day 4 — Recovery</h4>
+              <p><strong>Goal:</strong> reduce stiffness, improve circulation, and support recovery without adding fatigue.</p>
+              <ul>
+                <li>20–30 minute walk or easy swim</li>
+                <li>10 minutes lower-body mobility</li>
+                <li>5 minutes breathing or mindfulness</li>
+                <li>Optional sauna 15–20 minutes</li>
+                <li>No cold plunge immediately after hypertrophy lifting carryover soreness days unless using it much later</li>
+              </ul>
+            </div>
+            <div class="week-day">
+              <h4>Day 5 — Upper B + Optional Intervals</h4>
+              <p><strong>Goal:</strong> emphasize shoulders, lats, and arms for more upper-body shape.</p>
+              <ul>
+                <li>Machine or dumbbell shoulder press — 4 sets x 6–10</li>
+                <li>One-arm lat pull-in or pulldown — 3 sets x 10–12 / side</li>
+                <li>Seated cable row — 3 sets x 8–12</li>
+                <li>Lateral raise — 4 sets x 12–15</li>
+                <li>Incline curl — 3 sets x 10–12</li>
+                <li>Overhead triceps extension or pressdown — 3 sets x 10–12</li>
+                <li>Optional intervals — 6–8 rounds of 30 sec hard / 60–90 sec easy</li>
+              </ul>
+            </div>
+            <div class="week-day">
+              <h4>Day 6 — Lower C</h4>
+              <p><strong>Goal:</strong> glute specialization with additional hamstring support.</p>
+              <ul>
+                <li>Heavy hip thrust — 5 sets x 5–8</li>
+                <li>Romanian deadlift or good morning — 3 sets x 8–10</li>
+                <li>Step-up or reverse lunge — 3 sets x 8–10 / leg</li>
+                <li>Cable kickback — 3 sets x 12–15 / leg</li>
+                <li>Hamstring curl — 3 sets x 10–12</li>
+                <li>Glute-biased back extension — 2–3 sets x 12–15</li>
+              </ul>
+            </div>
+            <div class="week-day">
+              <h4>Day 7 — Full Recovery</h4>
+              <p><strong>Goal:</strong> full-system recovery and nervous-system downshift.</p>
+              <ul>
+                <li>Easy walk</li>
+                <li>Light yoga or mobility flow 15–20 minutes</li>
+                <li>Breathing / journaling / mindfulness 5–10 minutes</li>
+                <li>Optional sauna or hot tub</li>
+                <li>Prioritize food, hydration, and early bedtime</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Progression rule:</strong>
+            when you hit the top of the rep range with solid form on all working sets, increase load slightly the next week. On days where your cycle symptoms or sleep are rough, keep the exercise selection the same and reduce effort or one working set instead of skipping the whole session.
+          </div>
+        </section>
+
+        <section class="card" id="calendar">
+          <h2>6. 31-Day Cycle-Aligned Calendar</h2>
+          <div class="legend">
+            <span><i class="dot menstrual"></i> Menstrual</span>
+            <span><i class="dot follicular"></i> Follicular</span>
+            <span><i class="dot ovulatory"></i> Ovulatory</span>
+            <span><i class="dot luteal"></i> Luteal</span>
+          </div>
+          <div class="calendar">
+            <div class="weekday">Day</div><div class="weekday">Day</div><div class="weekday">Day</div><div class="weekday">Day</div><div class="weekday">Day</div><div class="weekday">Day</div><div class="weekday">Day</div>
+
+            <div class="day"><div class="num">1</div><span class="phase menstrual">Menstrual</span><div class="task">Lower A — moderate effort</div></div>
+            <div class="day"><div class="num">2</div><span class="phase menstrual">Menstrual</span><div class="task">Upper A + 15–20 min Zone 2</div></div>
+            <div class="day"><div class="num">3</div><span class="phase menstrual">Menstrual</span><div class="task">Lower B + abs</div></div>
+            <div class="day"><div class="num">4</div><span class="phase menstrual">Menstrual</span><div class="task">Recovery: mobility + walk / easy swim</div></div>
+            <div class="day"><div class="num">5</div><span class="phase menstrual">Menstrual</span><div class="task">Upper B + optional short intervals</div></div>
+            <div class="day"><div class="num">6</div><span class="phase follicular">Follicular</span><div class="task">Lower C</div></div>
+            <div class="day"><div class="num">7</div><span class="phase follicular">Follicular</span><div class="task">Full recovery / yoga / walk</div></div>
+
+            <div class="day"><div class="num">8</div><span class="phase follicular">Follicular</span><div class="task">Lower A — hard</div></div>
+            <div class="day"><div class="num">9</div><span class="phase follicular">Follicular</span><div class="task">Upper A + Zone 2</div></div>
+            <div class="day"><div class="num">10</div><span class="phase follicular">Follicular</span><div class="task">Lower B — hard</div></div>
+            <div class="day"><div class="num">11</div><span class="phase follicular">Follicular</span><div class="task">Recovery: mobility + easy cardio</div></div>
+            <div class="day"><div class="num">12</div><span class="phase follicular">Follicular</span><div class="task">Upper B — hard</div></div>
+            <div class="day"><div class="num">13</div><span class="phase follicular">Follicular</span><div class="task">Lower C — hard / PR window</div></div>
+            <div class="day"><div class="num">14</div><span class="phase ovulatory">Ovulatory</span><div class="task">Recovery or light full-body pump</div></div>
+
+            <div class="day"><div class="num">15</div><span class="phase ovulatory">Ovulatory</span><div class="task">Lower A — strong but controlled</div></div>
+            <div class="day"><div class="num">16</div><span class="phase ovulatory">Ovulatory</span><div class="task">Upper A + Zone 2</div></div>
+            <div class="day"><div class="num">17</div><span class="phase luteal">Luteal</span><div class="task">Lower B</div></div>
+            <div class="day"><div class="num">18</div><span class="phase luteal">Luteal</span><div class="task">Recovery: mobility / yoga / walk</div></div>
+            <div class="day"><div class="num">19</div><span class="phase luteal">Luteal</span><div class="task">Upper B + short intervals optional</div></div>
+            <div class="day"><div class="num">20</div><span class="phase luteal">Luteal</span><div class="task">Lower C</div></div>
+            <div class="day"><div class="num">21</div><span class="phase luteal">Luteal</span><div class="task">Full recovery</div></div>
+
+            <div class="day"><div class="num">22</div><span class="phase luteal">Luteal</span><div class="task">Lower A — normal or -1 set if recovery is down</div></div>
+            <div class="day"><div class="num">23</div><span class="phase luteal">Luteal</span><div class="task">Upper A + Zone 2</div></div>
+            <div class="day"><div class="num">24</div><span class="phase luteal">Luteal</span><div class="task">Lower B — slightly reduced volume if needed</div></div>
+            <div class="day"><div class="num">25</div><span class="phase luteal">Luteal</span><div class="task">Recovery: mobility + easy swim / walk</div></div>
+            <div class="day"><div class="num">26</div><span class="phase luteal">Luteal</span><div class="task">Upper B</div></div>
+            <div class="day"><div class="num">27</div><span class="phase luteal">Luteal</span><div class="task">Lower C</div></div>
+            <div class="day"><div class="num">28</div><span class="phase luteal">Luteal</span><div class="task">Full recovery</div></div>
+
+            <div class="day"><div class="num">29</div><span class="phase luteal">Luteal</span><div class="task">Lower A — reduced if PMS is high</div></div>
+            <div class="day"><div class="num">30</div><span class="phase luteal">Luteal</span><div class="task">Upper A + light Zone 2</div></div>
+            <div class="day"><div class="num">31</div><span class="phase luteal">Luteal</span><div class="task">Recovery / mobility / walk</div></div>
+          </div>
+          <div class="footer-note">
+            Use Day 1 as the first day of bleeding. If your cycle runs shorter or longer, keep the overall pattern and compress or extend the luteal block first.
+          </div>
+        </section>
+
+        <section class="card" id="recovery">
+          <h2>7. Recovery Tools: When to Use What</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tool</th>
+                  <th>Best Use</th>
+                  <th>Avoid / Caution</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Cold Plunge</td>
+                  <td>Rest days, after cardio, mood/alertness, later in the day away from hypertrophy work</td>
+                  <td>Avoid immediately after glute / leg hypertrophy lifting if muscle growth is the goal</td>
+                </tr>
+                <tr>
+                  <td>Sauna</td>
+                  <td>2–4x/week, 15–25 min, especially on upper days, recovery days, or after easy cardio</td>
+                  <td>Do not treat it like a substitute for food, hydration, or sleep</td>
+                </tr>
+                <tr>
+                  <td>Steam Room / Hot Tub</td>
+                  <td>Relaxation, easier wind-down, optional recovery support</td>
+                  <td>Not a major driver of body composition or performance</td>
+                </tr>
+                <tr>
+                  <td>Pool</td>
+                  <td>Easy recovery swim or low-impact cardio</td>
+                  <td>Do not turn recovery swimming into a hidden hard workout</td>
+                </tr>
+                <tr>
+                  <td>Red Light</td>
+                  <td>Optional habit if you enjoy it or feel it helps your routine consistency</td>
+                  <td>Do not count it as a major recovery or hypertrophy lever</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" id="beauty">
+          <h2>8. Hair, Skin, Scalp, and “Beauty Support”</h2>
+          <div class="grid-3">
+            <div class="mini">
+              <h4>Seborrheic Dermatitis</h4>
+              <p>Control the scalp first. Wash often enough to manage oil and flakes. Use medicated / anti-dandruff support consistently during flares.</p>
+            </div>
+            <div class="mini">
+              <h4>Hair Growth Support</h4>
+              <p>Rosemary oil is the most evidence-backed oil for growth among trendy options, but go carefully if your scalp is irritated.</p>
+            </div>
+            <div class="mini">
+              <h4>Hair Shaft Protection</h4>
+              <p>Coconut oil is better for protecting hair lengths and reducing damage than for stimulating new growth.</p>
+            </div>
+          </div>
+          <div class="checklist">
+            <label class="check"><input type="checkbox" /><div>Do not load an inflamed scalp with heavy oils during seb derm flares</div></label>
+            <label class="check"><input type="checkbox" /><div>Patch-test rosemary oil cautiously only when the scalp is calmer</div></label>
+            <label class="check"><input type="checkbox" /><div>Use coconut oil only on hair lengths / pre-wash if you want strand protection</div></label>
+            <label class="check"><input type="checkbox" /><div>Support hair and skin from the inside: enough protein, enough calories, enough sleep</div></label>
+          </div>
+          <div class="callout">
+            <strong>Lymphatic “optimization” reality check:</strong>
+            the basics still win — walking, sleep, hydration, movement, and stress control. Fancy routines matter less than staying physically active and well recovered.
+          </div>
+        </section>
+
+        <section class="card" id="mindfulness">
+          <h2>9. Mindfulness, Mobility, Yoga, and Anxiety Support</h2>
+          <div class="grid-4">
+            <div class="mini">
+              <h4>Daily Mindfulness</h4>
+              <p>5 minutes in the morning and 5 minutes before bed. Small and repeatable beats big and inconsistent.</p>
+            </div>
+            <div class="mini">
+              <h4>Pre-Lift Mobility</h4>
+              <p>5–8 minutes of dynamic mobility before training to improve movement quality and readiness.</p>
+            </div>
+            <div class="mini">
+              <h4>Evening Stretch</h4>
+              <p>8–12 minutes of static stretching or easy mobility at night to support range of motion and downshifting.</p>
+            </div>
+            <div class="mini">
+              <h4>Yoga</h4>
+              <p>1–3 sessions/week if you enjoy it. Use it as recovery and stress reduction, not as your main training.</p>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Anxiety reduction rule:</strong>
+            present-moment practices work best when they are tiny enough to actually happen. Build them into wake-up and wind-down instead of waiting for the perfect hour-long wellness ritual.
+          </div>
+        </section>
+
+        <section class="card" id="daily">
+          <h2>11. Daily Dashboard Checklist</h2>
+          <div class="grid-2">
+            <div>
+              <h3>Morning</h3>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" /><div>Wake within your target window</div></label>
+                <label class="check"><input type="checkbox" /><div>Drink water</div></label>
+                <label class="check"><input type="checkbox" /><div>Get outside for morning light</div></label>
+                <label class="check"><input type="checkbox" /><div>Short walk, mobility, or breathing</div></label>
+                <label class="check"><input type="checkbox" /><div>Eat a protein-forward breakfast</div></label>
+              </div>
+            </div>
+            <div>
+              <h3>Training / Daytime</h3>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" /><div>Pre-workout meal with protein + carbs</div></label>
+                <label class="check"><input type="checkbox" /><div>Complete the planned lift or recovery session</div></label>
+                <label class="check"><input type="checkbox" /><div>Zone 2 cardio if assigned that day</div></label>
+                <label class="check"><input type="checkbox" /><div>Creatine 5 g</div></label>
+                <label class="check"><input type="checkbox" /><div>Hit total protein target</div></label>
+              </div>
+            </div>
+            <div>
+              <h3>Evening</h3>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" /><div>Eat dinner with protein + starch + veg</div></label>
+                <label class="check"><input type="checkbox" /><div>Keep lights lower as bedtime gets closer</div></label>
+                <label class="check"><input type="checkbox" /><div>5–10 min mindfulness / body scan / breathing</div></label>
+                <label class="check"><input type="checkbox" /><div>Short stretch if helpful</div></label>
+                <label class="check"><input type="checkbox" /><div>Get in bed on time</div></label>
+              </div>
+            </div>
+            <div>
+              <h3>Weekly Scorecard</h3>
+              <div class="checklist">
+                <label class="check"><input type="checkbox" /><div>3 lower sessions done</div></label>
+                <label class="check"><input type="checkbox" /><div>2 upper sessions done</div></label>
+                <label class="check"><input type="checkbox" /><div>2–3 cardio sessions done</div></label>
+                <label class="check"><input type="checkbox" /><div>2 recovery-focused days completed</div></label>
+                <label class="check"><input type="checkbox" /><div>Sleep window held most nights</div></label>
+              </div>
+            </div>
+          </div>
+          <div class="tracker-grid">
+            <div class="tracker-card">
+              <h4>Weekly Check-In</h4>
+              <div class="habit-list">
+                <label class="habit-item"><input type="checkbox" /> <span>Hit protein target most days</span></label>
+                <label class="habit-item"><input type="checkbox" /> <span>Completed all 5 lifts</span></label>
+                <label class="habit-item"><input type="checkbox" /> <span>Got 2–3 cardio sessions</span></label>
+                <label class="habit-item"><input type="checkbox" /> <span>Kept sleep window most nights</span></label>
+                <label class="habit-item"><input type="checkbox" /> <span>Used at least 2 true recovery practices</span></label>
+              </div>
+            </div>
+            <div class="tracker-card">
+              <h4>Cycle / Recovery Notes</h4>
+              <textarea class="notes-box" placeholder="Energy, PMS, cramps, hunger, mood, soreness, scalp, gut, sleep notes..."></textarea>
+            </div>
+            <div class="tracker-card stack-8">
+              <h4>Progress Markers</h4>
+              <input class="text-box" type="text" placeholder="Top glute / leg PR this week" />
+              <input class="text-box" type="text" placeholder="Best cardio or recovery win" />
+              <input class="text-box" type="text" placeholder="One thing to improve next week" />
+            </div>
+            <div class="tracker-card stack-8">
+              <h4>Body & Wellness Snapshot</h4>
+              <input class="number-box" type="text" placeholder="Average sleep hours" />
+              <input class="number-box" type="text" placeholder="Average water boxes checked" />
+              <select class="dropdown">
+                <option selected>How was recovery this week?</option>
+                <option>Excellent</option>
+                <option>Good</option>
+                <option>Okay</option>
+                <option>Poor</option>
+              </select>
+            </div>
+          </div>
+          <div class="footer-note">
+            This dashboard is meant to be your operating system, not another overwhelming wellness to-do list. Use it to simplify decisions and make progress easier to repeat.
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
